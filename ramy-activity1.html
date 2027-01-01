@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<script>window.__A={"assets/icon1.png": "m/6cae6cb16a81.png", "assets/icon3.png": "m/7910d466e227.png", "assets/icon4.png": "m/4d4a1937628c.png", "assets/icon2.png": "m/ac205d0b41da.png"};</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Activity 1 – Leadership Styles</title>
+<style>
+@font-face{font-family:"Cairo";src:url("m/a8b8a443c2e9.woff2") format("woff2");font-weight:200 1000;font-display:block}
+:root{
+  --navy:#063a63; --navy-2:#0a4a7c; --ink:#0b2545; --gold:#f5b025; --sky:#3ba9e8;
+  --card:#f0fdfc; --card-line:#46c3ee;
+  --ok:#17834f; --ok-bg:#d3f5dc; --no:#d6343c; --no-bg:#fbd9db;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;background:#021f38;overflow:hidden;font-family:"Cairo",sans-serif;color:var(--ink)}
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;width:960px;height:540px;transform-origin:center center;overflow:hidden;background:#04335c}
+.screen{position:absolute;inset:0;display:none;background-size:cover;background-position:center}
+.screen.on{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.bg-panel{background-image:url("m/866172929ae4.jpg")}
+/* panel area inside bg.jpg */
+.panel{position:absolute;left:52px;top:73px;width:856px;height:394px}
+
+/* buttons: label always dead-centre, arrow pinned to the side */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;
+  height:52px;min-width:210px;padding:0 64px;border:none;border-radius:999px;cursor:pointer;
+  background:var(--navy);color:#fff;font-family:"Cairo",sans-serif;font-size:21px;font-weight:700;line-height:1;
+  box-shadow:0 4px 0 rgba(0,0,0,.18);transition:background .15s,transform .1s}
+.btn:hover{background:var(--navy-2)}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.btn .lbl{display:block;text-align:center;padding-bottom:3px}
+.btn .arr{position:absolute;inset-inline-end:22px;top:50%;width:22px;height:22px;margin-top:-11px}
+html[dir=rtl] .btn .arr{transform:scaleX(-1)}
+.btn.light{background:#fff;color:var(--navy);box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.btn.light:hover{background:#e8f4fb}
+
+/* ---------- language ---------- */
+#s-lang .title{position:absolute;left:120px;top:60px;width:380px;direction:ltr;text-align:left;font-size:44px;font-weight:800;line-height:1.25;color:var(--navy)}
+#s-lang .bar{position:absolute;left:120px;top:190px;width:110px;height:6px;border-radius:3px;background:var(--gold)}
+#s-lang img{position:absolute;right:62px;top:42px;width:310px}
+#s-lang .row{position:absolute;left:0;right:0;bottom:30px;display:flex;justify-content:center;gap:28px;direction:ltr}
+#s-lang .btn{width:330px;height:92px;font-size:34px;padding:0}
+
+/* ---------- intro ---------- */
+#s-intro img{position:absolute;bottom:0;width:390px}
+html[dir=rtl] #s-intro img{left:30px} html[dir=ltr] #s-intro img{right:30px}
+#s-intro .txt{position:absolute;top:44px;width:470px}
+html[dir=rtl] #s-intro .txt{right:70px} html[dir=ltr] #s-intro .txt{left:70px}
+#s-intro h1{font-size:40px;font-weight:800;line-height:1.35;color:var(--navy)}
+#s-intro .bar{width:110px;height:6px;border-radius:3px;background:var(--gold);margin:14px 0 18px}
+#s-intro p{font-size:22px;font-weight:500;line-height:1.7;color:var(--navy)}
+#s-intro .btn{margin-top:30px;min-width:250px}
+
+/* ---------- activity ---------- */
+.bg-plain{background:
+  radial-gradient(ellipse 55% 60% at 50% 58%, rgba(70,160,220,.16), transparent 70%),
+  radial-gradient(ellipse 90% 80% at 50% 0%, #0c4677 0%, transparent 60%),
+  linear-gradient(180deg,#083a66 0%,#062d52 55%,#04223f 100%)}
+.bg-plain::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.2px);background-size:22px 22px;
+  -webkit-mask-image:radial-gradient(ellipse 75% 70% at 50% 55%,transparent 30%,#000 100%);mask-image:radial-gradient(ellipse 75% 70% at 50% 55%,transparent 30%,#000 100%)}
+#s-act .head{position:absolute;top:12px;left:0;right:0;text-align:center;color:#fff}
+#s-act .head h2{font-size:29px;font-weight:800;line-height:1.3}
+#s-act .head p{font-size:16px;font-weight:500;color:#a9d8f5}
+.dots{display:flex;justify-content:center;gap:8px;margin-top:6px}
+.dots i{width:28px;height:5px;border-radius:3px;background:rgba(255,255,255,.22);transition:background .3s}
+.dots i.done{background:var(--sky)} .dots i.cur{background:var(--gold)}
+
+.slot{position:absolute;top:110px;left:50%;width:350px;height:418px;margin-left:-175px;transition:transform .55s cubic-bezier(.4,.2,.2,1)}
+html[dir=rtl] #s-act.answered .slot{transform:translateX(165px)}
+html[dir=ltr] #s-act.answered .slot{transform:translateX(-165px)}
+.scene{position:absolute;inset:0;perspective:1600px}
+.card{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.4,.2,.2,1)}
+.card.flipped{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;
+  background:var(--card);border:3px solid var(--card-line);box-shadow:0 14px 34px rgba(0,0,0,.35);overflow:hidden;transition:background .35s,border-color .35s}
+.back{transform:rotateY(180deg)}
+.num{position:absolute;top:14px;inset-inline-start:20px;font-size:28px;font-weight:800;color:var(--sky);line-height:1}
+/* front (portrait) */
+.front{display:flex;flex-direction:column;align-items:center;cursor:pointer;padding:44px 26px 0}
+.front .ico{display:flex;flex-direction:column;align-items:center;flex:none}
+.front .ico img{max-width:116px;max-height:104px}
+.front .ico .ul{width:80px;height:6px;border-radius:3px;background:var(--gold);margin-top:14px}
+.front ul{list-style:none;margin-top:14px;width:100%}
+.front li,.back li{position:relative;padding-inline-start:24px;font-weight:600;color:var(--ink)}
+.front li{font-size:19px;line-height:1.5;margin:9px 0}
+.front li::before,.back li::before{content:"";position:absolute;inset-inline-start:2px;width:10px;height:10px;border-radius:50%;background:var(--sky)}
+.front li::before{top:.6em}
+.flipbtn{position:absolute;bottom:12px;inset-inline-end:12px;width:42px;height:42px;border-radius:50%;background:var(--navy);display:flex;align-items:center;justify-content:center;border:none;cursor:pointer;transition:background .15s}
+.flipbtn svg{width:22px;height:22px}
+.flipbtn:hover,.front:hover .flipbtn{background:var(--navy-2)}
+/* back (portrait) */
+.back{display:flex;flex-direction:column;align-items:center;padding:34px 22px 0;text-align:center}
+.back h3{font-size:24px;font-weight:800;line-height:1.3;color:var(--ink);padding:0 22px}
+.back .ul{width:80px;height:6px;border-radius:3px;background:var(--gold);margin:6px 0 8px;flex:none}
+.back h4{font-size:19px;font-weight:700;line-height:1.4;color:var(--ink)}
+.back ul{list-style:none;margin:6px 0 0;text-align:start;width:100%}
+.back li{font-size:17px;line-height:1.4;margin:4px 0}
+.back li::before{top:.55em;width:9px;height:9px}
+.answers{margin-top:auto;margin-bottom:62px;padding-top:10px;display:flex;gap:14px}
+.ans{width:124px;height:44px;border-radius:999px;border:3px solid var(--navy);background:#fff;color:var(--navy);
+  font-family:"Cairo",sans-serif;font-size:20px;font-weight:800;cursor:pointer;line-height:1;padding-bottom:3px;transition:background .15s,color .15s,border-color .15s}
+.ans:hover:not(:disabled){background:var(--navy);color:#fff}
+.ans:disabled{cursor:default}
+.ans.picked.good{background:var(--ok);border-color:var(--ok);color:#fff}
+.ans.picked.bad{background:var(--no);border-color:var(--no);color:#fff}
+.ans.dim{opacity:.45}
+.card.good .back,.card.good .front{background:var(--ok-bg);border-color:var(--ok)}
+.card.bad .back,.card.bad .front{background:var(--no-bg);border-color:var(--no)}
+.card.good .num{color:var(--ok)} .card.bad .num{color:var(--no)}
+
+/* feedback side panel */
+.foot{position:absolute;top:110px;height:418px;width:300px;display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:18px;opacity:0;pointer-events:none;transition:opacity .35s .2s}
+html[dir=rtl] .foot{left:120px} html[dir=ltr] .foot{right:120px}
+.foot.on{opacity:1;pointer-events:auto}
+.fb{border-radius:18px;padding:18px 20px;font-size:18px;font-weight:600;line-height:1.6;color:#fff}
+.fb b{display:block;font-size:24px;font-weight:800;margin-bottom:6px}
+.fb.good{background:var(--ok)} .fb.bad{background:var(--no)}
+.foot .btn{width:100%;padding:0 56px}
+/* ---------- result ---------- */
+#s-end .wrap{position:absolute;left:0;right:0;top:20px;display:flex;flex-direction:column;align-items:center;text-align:center}
+#s-end h1{font-size:48px;font-weight:800;line-height:1.3;color:var(--navy)}
+#s-end h1.fail{color:var(--no)}
+#s-end .bar{width:110px;height:6px;border-radius:3px;background:var(--gold);margin:6px 0 10px}
+#s-end p{font-size:21px;font-weight:600;color:var(--navy)}
+.score{display:flex;align-items:center;gap:22px;margin:16px 0 22px}
+.score span{font-size:24px;font-weight:700;color:var(--navy)}
+.ring{--p:0;--c:var(--ok);width:120px;height:120px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:conic-gradient(var(--c) calc(var(--p)*1%),#e3eef6 0)}
+.ring div{width:96px;height:96px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:800;color:var(--ink)}
+.ring div em{font-style:normal;color:var(--gold);margin:0 6px}
+#s-end .row{display:flex;gap:22px}
+#s-end .btn{min-width:200px;padding:0 40px}
+</style>
+</head>
+<body>
+<div id="viewport"><div id="stage">
+
+  <!-- LANGUAGE -->
+  <section class="screen bg-panel on" id="s-lang">
+    <div class="panel">
+      <div class="title">Choose Your<br>Language</div>
+      <div class="bar"></div>
+      <img src="m/b2910c0d4103.png" alt="">
+      <div class="row">
+        <button class="btn" data-lang="en"><span class="lbl">English</span></button>
+        <button class="btn" data-lang="ar"><span class="lbl">العربية</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTRO -->
+  <section class="screen bg-panel" id="s-intro">
+    <div class="panel">
+      <img src="m/e37c504164b6.png" alt="">
+      <div class="txt">
+        <h1 data-t="introTitle"></h1>
+        <div class="bar"></div>
+        <p data-t="introBody"></p>
+        <button class="btn" id="startBtn"><span class="lbl" data-t="start"></span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACTIVITY : one card per screen -->
+  <section class="screen bg-plain" id="s-act">
+    <div class="head">
+      <h2 data-t="actTitle"></h2>
+      <p data-t="actSub"></p>
+      <div class="dots" id="dots"><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="slot"><div class="scene">
+      <div class="card" id="card">
+        <div class="face front" id="front">
+          <div class="num" id="numF"></div>
+          <div class="ico"><img id="icon" alt=""><div class="ul"></div></div>
+          <ul id="frontList"></ul>
+          <button class="flipbtn" aria-label="flip"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg></button>
+        </div>
+        <div class="face back">
+          <div class="num" id="numB"></div>
+          <h3 id="style"></h3>
+          <div class="ul"></div>
+          <h4 data-t="question"></h4>
+          <ul id="backList"></ul>
+          <div class="answers">
+            <button class="ans" data-v="true" data-t="true"></button>
+            <button class="ans" data-v="false" data-t="false"></button>
+          </div>
+          <button class="flipbtn" id="flipBack" aria-label="flip"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg></button>
+        </div>
+      </div>
+    </div></div>
+    <div class="foot" id="foot">
+      <div class="fb" id="fb"></div>
+      <button class="btn" id="nextBtn"><span class="lbl" id="nextLbl"></span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></button>
+    </div>
+  </section>
+
+  <!-- RESULT -->
+  <section class="screen bg-panel" id="s-end">
+    <div class="panel">
+      <div class="wrap">
+        <h1 id="endTitle"></h1>
+        <div class="bar"></div>
+        <p id="endBody"></p>
+        <div class="score"><span data-t="yourScore"></span><div class="ring" id="ring"><div id="scoreTxt"></div></div></div>
+        <div class="row">
+          <button class="btn" id="finishBtn"><span class="lbl" data-t="finish"></span></button>
+          <button class="btn light" id="retryBtn"><span class="lbl" data-t="retry"></span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div></div>
+
+<script>
+/* ============ CONTENT (exact text) ============ */
+const T = {
+  ar:{
+    introTitle:"أربعة أنماط<br>من القيادة",
+    introBody:"اقرأ الصفات، واكتشف نمط القيادة، ثم حدّد ما إذا كانت تتطابق معه أم لا.",
+    start:"ابدأ",
+    actTitle:"خمن نمط القيادة",
+    actSub:"اقرأ الصفات، واكشف عن نمط القيادة.",
+    question:"هل تصف هذه الصفات هذا النمط؟",
+    "true":"صواب", "false":"خطأ",
+    next:"البطاقة التالية", final:"النتيجة النهائية",
+    correct:"صحيح!", incorrect:"غير صحيح!",
+    pass:"أحسنت!", fail:"للأسف!",
+    endBody:"لقد أكملت اختبار المعرفة بأنماط القيادة.",
+    endBodyFail:"راجع أنماط القيادة مرة أخرى، ثم حاول من جديد.",
+    yourScore:"نتيجتك:",
+    finish:"إنهاء", retry:"إعادة",
+    digits:"٠١٢٣٤٥٦٧٨٩"
+  },
+  en:{
+    introTitle:"Four Styles<br>of Leadership",
+    introBody:"Read the characteristics, reveal the leadership style, and choose whether they match or not.",
+    start:"Start",
+    actTitle:"Guess the Leadership Style",
+    actSub:"Read the Traits. Reveal the Style.",
+    question:"Do these traits describe this style?",
+    "true":"True", "false":"False",
+    next:"Next Card", final:"Final Result",
+    correct:"Correct!", incorrect:"Incorrect!",
+    pass:"Great Job!", fail:"Unfortunately!",
+    endBody:"You have now completed the Leadership Styles Knowledge Check.",
+    endBodyFail:"Review the leadership styles again, then try one more time.",
+    yourScore:"Your Score:",
+    finish:"Finish", retry:"Try Again",
+    digits:"0123456789"
+  }
+};
+
+/* answer: true = the style on the back matches the traits */
+const Q = {
+  ar:[
+    {icon:1, front:["لا يوجد أسلوب قيادة واحد يناسب الجميع.","فهم كل فرد بشكل منفصل.","تحويل التحديات إلى مواقف ناجحة."],
+     style:"القيادة الاستبدادية",
+     back:["لا يوجد أسلوب قيادة واحد يناسب الجميع.","فهم كل فرد بشكل منفصل.","تحويل التحديات إلى مواقف ناجحة."],
+     answer:false,
+     fbRight:"هذه الخصائص تصف القيادة الموقفية، وليست القيادة الاستبدادية.",
+     fbWrong:"هذه الخصائص تصف القيادة الموقفية، وليست القيادة الاستبدادية."},
+    {icon:2, front:["القائد يقرر كل شيء: ماذا، ومتى، وكيف.","جميع القرارات تصدر من القائد.","توجد حدود واضحة بين القائد والفريق."],
+     style:"القيادة الموقفية",
+     back:["القائد يقرر كل شيء: ماذا، ومتى، وكيف.","جميع القرارات تصدر من القائد.","توجد حدود واضحة بين القائد والفريق."],
+     answer:false,
+     fbRight:"هذه الخصائص تصف القيادة الاستبدادية، وليست القيادة الموقفية.",
+     fbWrong:"هذه الخصائص تصف القيادة الاستبدادية، وليست القيادة الموقفية."},
+    {icon:3, front:["بشكل عام، الأكثر فاعلية وفقًا لدراسة لوين.","يقدّم القائد التوجيه، ويُشرك الفريق أيضًا.","يتيح لأعضاء الفريق تقديم الآراء والاقتراحات."],
+     style:"القيادة الديمقراطية",
+     back:["يقدّم القائد التوجيه، ويُشرك الفريق أيضًا.","يتيح لأعضاء الفريق تقديم الآراء والاقتراحات.","الأكثر فاعلية وفقًا لدراسة لوين."],
+     answer:true,
+     fbRight:"هذه الخصائص تصف القيادة الديمقراطية (التشاركية).",
+     fbWrong:"هذه الخصائص تصف في الحقيقة القيادة الديمقراطية (التشاركية)."},
+    {icon:4, front:["الأقل إنتاجية بين الأنماط الثلاثة وفقًا لدراسة لوين.","زاد أعضاء الفريق من مطالبهم من القائد.","ضعف التعاون بين الأعضاء."],
+     style:"القيادة التفويضية (عدم التدخل)",
+     back:["الأقل إنتاجية بين الأنماط الثلاثة وفقًا لدراسة لوين.","زاد أعضاء الفريق من مطالبهم من القائد.","ضعف التعاون بين الأعضاء."],
+     answer:false,
+     fbRight:"هذه الخصائص تصف القيادة الاستبدادية، وليست القيادة التفويضية (عدم التدخل).",
+     fbWrong:"هذه الخصائص تصف القيادة الاستبدادية، وليست القيادة التفويضية (عدم التدخل)."}
+  ],
+  en:[
+    {icon:1, front:["No single style fits everyone.","Understanding each individual separately.","Turning a challenge into a successful situation."],
+     style:"Autocratic Leadership",
+     back:["No single style fits everyone.","Understanding each individual separately.","Turning a challenge into a successful situation."],
+     answer:false,
+     fbRight:"These characteristics describe Situational Leadership, not Autocratic Leadership.",
+     fbWrong:"These characteristics describe Situational Leadership, not Autocratic Leadership."},
+    {icon:2, front:["The leader decides everything: what, when, and how.","All decisions come from the leader.","Clear boundaries between leader and team."],
+     style:"Situational Leadership",
+     back:["The leader decides everything: what, when and how.","All decisions come from the leader.","Clear boundaries between leader and team."],
+     answer:false,
+     fbRight:"These characteristics describe Autocratic Leadership, not Situational Leadership.",
+     fbWrong:"These characteristics describe Autocratic Leadership, not Situational Leadership."},
+    {icon:3, front:["Generally the most effective style according to Lewin’s study.","The leader provides guidance but also involves the team.","Allows input and suggestions from team members."],
+     style:"Participative (Democratic) Leadership",
+     back:["The leader provides guidance and involves the team.","Allows input and suggestions from team members.","Generally the most effective style in Lewin’s study."],
+     answer:true,
+     fbRight:"These characteristics describe Participative (Democratic) Leadership.",
+     fbWrong:"These characteristics actually describe Participative (Democratic) Leadership."},
+    {icon:4, front:["The least productive of the three styles according to Lewin’s study.","Team members made more demands on the leader.","Weak cooperation among members."],
+     style:"Delegative (Laissez-Faire) Leadership",
+     back:["The least productive of the three styles in Lewin’s study.","Team members made more demands on the leader.","Weak cooperation among members."],
+     answer:false,
+     fbRight:"These characteristics describe Autocratic Leadership, not Delegative (Laissez-Faire) Leadership.",
+     fbWrong:"These characteristics describe Autocratic Leadership, not Delegative (Laissez-Faire) Leadership."}
+  ]
+};
+const PASS_MIN = 3; // 3 or 4 out of 4 => "أحسنت!" ; otherwise "للأسف!"
+
+/* ============ SCORM 1.2 ============ */
+const SCORM = {api:null,
+  find(w){let n=0;while(w&&!w.API&&w.parent&&w.parent!==w&&n<10){w=w.parent;n++}return w&&w.API?w.API:null},
+  init(){try{this.api=this.find(window)||(window.opener&&this.find(window.opener));if(this.api){this.api.LMSInitialize("");
+    const s=this.api.LMSGetValue("cmi.core.lesson_status");if(!s||s==="not attempted")this.set("cmi.core.lesson_status","incomplete");this.api.LMSCommit("")}}catch(e){}},
+  set(k,v){try{this.api&&this.api.LMSSetValue(k,String(v))}catch(e){}},
+  report(score,total){if(!this.api)return;this.set("cmi.core.score.min",0);this.set("cmi.core.score.max",100);
+    this.set("cmi.core.score.raw",Math.round(score/total*100));this.set("cmi.core.lesson_status","completed");try{this.api.LMSCommit("")}catch(e){}},
+  finish(){try{if(this.api){this.api.LMSCommit("");this.api.LMSFinish("")}}catch(e){}}
+};
+SCORM.init();
+window.addEventListener("beforeunload",()=>SCORM.finish());
+
+/* ============ SOUND (soft, synthesized) ============ */
+let AC=null;
+function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==="suspended")AC.resume();return AC}
+function tone(freq,start,dur,vol,type){const c=ac();if(!c)return;const o=c.createOscillator(),g=c.createGain();
+  o.type=type||"sine";o.frequency.value=freq;const t=c.currentTime+start;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+0.015);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.connect(g).connect(c.destination);o.start(t);o.stop(t+dur+0.05)}
+const SFX={
+  click(){tone(880,0,.06,.025)},
+  flip(){tone(520,0,.09,.025,"triangle")},
+  right(){tone(784,0,.18,.06);tone(1046,.09,.26,.05)},
+  wrong(){tone(330,0,.22,.05,"triangle");tone(262,.12,.28,.045,"triangle")},
+  pass(){[523,659,784,1046].forEach((f,i)=>tone(f,i*.11,.35,.05))}
+};
+
+/* ============ BACKGROUND MUSIC (very low, 5%) ============ */
+const BGM={vol:0.012,started:false,
+  start(){if(this.started)return;this.started=true;const c=ac();
+    const fallback=()=>{try{const a=new Audio("m/f952513ba2bd.mp3");a.loop=true;a.volume=this.vol;a.play().catch(()=>{this.started=false})}catch(e){}};
+    if(!c||!window.fetch){fallback();return}
+    fetch("m/f952513ba2bd.mp3").then(r=>r.arrayBuffer()).then(b=>c.decodeAudioData(b)).then(buf=>{
+      const src=c.createBufferSource(),g=c.createGain();src.buffer=buf;src.loop=true;
+      g.gain.setValueAtTime(0,c.currentTime);g.gain.linearRampToValueAtTime(this.vol,c.currentTime+2);
+      src.connect(g).connect(c.destination);src.start()}).catch(fallback)}
+};
+["pointerdown","keydown","touchstart"].forEach(ev=>document.addEventListener(ev,()=>BGM.start(),{once:true,capture:true}));
+
+/* ============ ENGINE ============ */
+const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
+let lang="ar", idx=0, score=0, answered=false;
+const L=()=>T[lang];
+const num=n=>String(n).padStart(2,"0").replace(/\d/g,d=>L().digits[d]);
+const dig=n=>String(n).replace(/\d/g,d=>L().digits[d]);
+
+function show(id){$$(".screen").forEach(s=>s.classList.toggle("on",s.id===id))}
+function applyLang(){
+  document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+  $$("[data-t]").forEach(el=>el.innerHTML=L()[el.dataset.t]);
+}
+function renderCard(){
+  const q=Q[lang][idx], card=$("#card");
+  answered=false;
+  card.classList.remove("good","bad");
+  card.style.transition="none";card.classList.remove("flipped");void card.offsetWidth;card.style.transition="";
+  $("#numF").textContent=$("#numB").textContent=num(idx+1);
+  $("#icon").src=__A["assets/icon"+q.icon+".png"];
+  $("#frontList").innerHTML=q.front.map(t=>"<li>"+t+"</li>").join("");
+  $("#style").textContent=q.style;
+  $("#backList").innerHTML=q.back.map(t=>"<li>"+t+"</li>").join("");
+  $$(".ans").forEach(b=>{b.disabled=false;b.className="ans"});
+  $("#foot").classList.remove("on");$("#s-act").classList.remove("answered");
+  $$("#dots i").forEach((d,i)=>d.className=i<idx?"done":i===idx?"cur":"");
+  $("#nextLbl").textContent=idx===Q[lang].length-1?L().final:L().next;
+}
+function flip(){SFX.flip();$("#card").classList.toggle("flipped")}
+function answer(v){
+  if(answered)return;answered=true;
+  const q=Q[lang][idx], ok=(v===q.answer);
+  if(ok)score++;
+  $$(".ans").forEach(b=>{b.disabled=true;const mine=(b.dataset.v==="true")===v;
+    if(mine)b.classList.add("picked",ok?"good":"bad");else b.classList.add("dim")});
+  $("#card").classList.add(ok?"good":"bad");
+  const fb=$("#fb");fb.className="fb "+(ok?"good":"bad");
+  fb.innerHTML="<span><b>"+(ok?L().correct:L().incorrect)+"</b>"+(ok?q.fbRight:q.fbWrong)+"</span>";
+  $("#foot").classList.add("on");$("#s-act").classList.add("answered");
+  ok?SFX.right():SFX.wrong();
+}
+function next(){
+  SFX.click();
+  if(idx<Q[lang].length-1){idx++;renderCard()}else end();
+}
+function end(){
+  const total=Q[lang].length, passed=score>=PASS_MIN;
+  const h=$("#endTitle");h.textContent=passed?L().pass:L().fail;h.className=passed?"":"fail";
+  $("#endBody").textContent=passed?L().endBody:L().endBodyFail;
+  $("#scoreTxt").innerHTML=dig(score)+"<em>/</em>"+dig(total);
+  const r=$("#ring");r.style.setProperty("--p",score/total*100);r.style.setProperty("--c",passed?"var(--ok)":"var(--no)");
+  show("s-end");
+  SCORM.report(score,total);
+  if(passed)SFX.pass();
+}
+function restart(){SFX.click();idx=0;score=0;show("s-lang")}
+
+/* events */
+$$("#s-lang .btn").forEach(b=>b.addEventListener("click",()=>{SFX.click();lang=b.dataset.lang;applyLang();show("s-intro")}));
+$("#startBtn").addEventListener("click",()=>{SFX.click();idx=0;score=0;renderCard();show("s-act")});
+$("#front").addEventListener("click",flip);
+$("#flipBack").addEventListener("click",e=>{e.stopPropagation();flip()});
+$$(".ans").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();answer(b.dataset.v==="true")}));
+$("#nextBtn").addEventListener("click",next);
+$("#retryBtn").addEventListener("click",restart);
+$("#finishBtn").addEventListener("click",()=>{SFX.click();SCORM.finish();try{window.top.close()}catch(e){}try{window.close()}catch(e){}});
+
+/* scale stage to fit */
+function fit(){const s=Math.min(innerWidth/960,innerHeight/540);$("#stage").style.transform="scale("+s+")"}
+addEventListener("resize",fit);fit();
+document.fonts&&document.fonts.load('700 20px "Cairo"');
+</script>
+</body>
+</html>
