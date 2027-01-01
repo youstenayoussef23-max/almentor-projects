@@ -142,7 +142,7 @@ const frame=$('#frame'),vid=$('#vid'),ov=$('#ov'),cap=$('#cap');
 function fit(){const s=Math.min(innerWidth/1333,innerHeight/750);frame.style.transform=`translate(-50%,-50%) scale(${s})`}
 addEventListener('resize',fit);addEventListener('load',fit);document.addEventListener('fullscreenchange',fit);fit();
 const aud=$('#aud');vid.muted=true;
-const blobify=(u,el)=>fetch(u).then(r=>r.blob()).then(b=>{el.src=URL.createObjectURL(b)}).catch(()=>{el.src=u});
+const blobify=(u,el)=>{el.preload='auto';el.src=u;el.load();return Promise.resolve()};
 const READY=A['video']?Promise.all([blobify(A['video'],vid),blobify(A['audio'],aud)]):Promise.resolve();
 /* the narration track is slaved to the picture clock, so voice, picture and boards always match */
 const resync=()=>{aud.currentTime=vid.currentTime};
