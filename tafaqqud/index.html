@@ -134,7 +134,7 @@ window.addEventListener('message',e=>{const f=document.querySelector('#fr iframe
  if(e.data.tafaqqud==='completed'&&cur&&!S.done[cur]){S.done[cur]=1;save();draw();toast(LIST.find(z=>z.id===cur));}
  if(e.data.tafaqqud==='next'){const i=LIST.findIndex(x=>x.id===cur);if(i>=0&&LIST[i+1])open(LIST[i+1].id);}});
 draw();open('intro');
-window.addEventListener('load',()=>{const q=['fonts.css',...LIST.map(x=>x.src)];let i=0;const nx=()=>{if(i>=q.length)return;fetch(q[i++],{cache:'force-cache'}).then(r=>r.blob()).catch(()=>{}).finally(nx);};setTimeout(nx,400);});
+window.addEventListener('load',()=>{const q=['fonts.css',...LIST.map(x=>x.src)];let i=0;const nx=()=>{if(i>=q.length)return;fetch(q[i++],{cache:'force-cache'}).then(r=>r.blob()).catch(()=>{}).finally(nx);};setTimeout(nx,25000);});
 }
 </script>
 </body>
